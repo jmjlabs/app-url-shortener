@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-url-shortener | @jmjlabs Link Router</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">jmjlabs</span>
+      <h1>app-url-shortener</h1>
+    </div>
+    <span class="mode-pill" id="runtime-mode">Detecting Runtime...</span>
+  </header>
+
+  <section class="card" id="redirect-banner" style="display:none">
+    <div class="card-title">CLIENT-SIDE HASH REDIRECT</div>
+    <p id="redirect-msg" style="font-family:var(--mono);font-size:0.84rem"></p>
+  </section>
+
+  <section class="card">
+    <div class="card-title">CREATE SHORT LINK (BASE62 SHA-256)</div>
+    <form id="shorten-form">
+      <div class="grid-form">
+        <input id="url-input" type="url" placeholder="https://example.com/architecture/spec" required />
+        <input id="alias-input" type="text" placeholder="custom-key (optional)" />
+        <select id="ttl-input" aria-label="Link Expiration">
+          <option value="">No Expiry</option>
+          <option value="60">60 Seconds</option>
+          <option value="600">10 Minutes</option>
+          <option value="3600">1 Hour</option>
+          <option value="86400">24 Hours</option>
+        </select>
+        <button type="submit">Shorten</button>
+      </div>
+      <div id="msg" class="notice"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-title">ACTIVE ROUTES &amp; CLICK TELEMETRY</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Short Key</th>
+          <th>Destination</th>
+          <th>Clicks</th>
+          <th>Status / TTL</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="routes-body"></tbody>
+    </table>
+  </section>
+
+  <script type="module" src="./client.js"></script>
+</body>
+</html>

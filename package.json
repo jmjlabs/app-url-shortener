@@ -1,0 +1,18 @@
+{
+  "name": "@jmjlabs/app-url-shortener",
+  "version": "1.0.0",
+  "description": "High-throughput URL shortening & redirect service built on Bun and SQLite WAL with deterministic SHA-256 Base62 collision probing, O(1) LRU hot-key cache, TTL expiration, and click telemetry.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
